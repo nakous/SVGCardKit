@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="768" height="960" viewBox="0 0 768 960" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <!-- Background -->
+  <rect width="768" height="960" fill="#f8f9fa"/>
+  
+  <!-- Header -->
+  <rect x="0" y="0" width="768" height="80" fill="#007bff"/>
+  <text x="384" y="50" text-anchor="middle" fill="white" font-family="Inter-Bold" font-size="24" font-weight="bold">TestPermis</text>
+  
+  <!-- Scenario Image -->
+  <rect x="24" y="100" width="720" height="400" fill="#e9ecef" stroke="#dee2e6" stroke-width="2"/>
+  <image id="bgImage" x="24" y="100" width="720" height="400" preserveAspectRatio="xMidYMid slice" href="assets/case_01.png"/>
+  
+  <!-- Subtitle -->
+  <text id="subtitle" x="384" y="540" text-anchor="middle" fill="#495057" font-family="Inter-Regular" font-size="18">La circulation routière</text>
+  
+  <!-- Question Box Background -->
+  <rect x="24" y="590" width="720" height="300" fill="white" stroke="#dee2e6" stroke-width="2" rx="8"/>
+  
+  <!-- Question Text -->
+  <text id="questionText" x="24" y="620" fill="#212529" font-family="Inter-Bold" font-size="32" class="question">
+    Dans ce cas, quel véhicule n'a pas respecté le code de la route ?
+  </text>
+  
+  <!-- Footer -->
+  <rect x="0" y="920" width="768" height="40" fill="#6c757d"/>
+  <text x="384" y="945" text-anchor="middle" fill="white" font-family="Inter-Regular" font-size="14">Préparation à l'examen du permis de conduire</text>
+</svg>

@@ -1,0 +1,12 @@
+[
+    {
+        "image_path": "assets/case_01.png",
+        "subtitle": "La circulation routière",
+        "question": "Dans ce cas, quel véhicule n'a pas respecté le code de la route ?"
+    },
+    {
+        "image_path": "assets/case_02.png",
+        "subtitle": "Les panneaux de signalisation",
+        "question": "Quel panneau indique une interdiction ?"
+    }
+]
