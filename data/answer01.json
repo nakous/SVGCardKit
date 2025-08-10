@@ -1,0 +1,12 @@
+[
+    {
+        "image_path": "assets/case_01.png",
+        "answer": "Le véhicule A",
+        "explain": "Le véhicule A n'a pas respecté le code de la route."
+    },
+    {
+        "image_path": "assets/case_02.png",
+        "answer": "Le panneau stop",
+        "explain": "Le panneau stop indique une interdiction."
+    }
+]
