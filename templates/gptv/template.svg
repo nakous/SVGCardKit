@@ -1,0 +1,149 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <title>TestPermis.fr • Version lisible + footer bas</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+    <linearGradient id="frameStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="1080" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- Carte principale -->
+  <g transform="translate(24,24)">
+    <rect width="1032" height="1032" rx="28" fill="#fff" filter="url(#softShadow)"/>
+
+    <!-- Contenu (padding 32) -->
+    <g transform="translate(32,32)">
+      <!-- Zone utile: 968 × 968 ; centre X = 484 -->
+      <!-- HEADER -->
+      <g id="header">
+        <!-- Logo -->
+        <g>
+          <rect x="0" y="0" width="100" height="100" rx="20" fill="#f8fafc" stroke="#e5e7eb" stroke-width="2"/>
+          <circle cx="50" cy="42" r="22" fill="#eef2ff"/>
+          <path d="M38,58 Q50,36 62,58" fill="none" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="42" r="7" fill="#6366f1"/>
+          <text x="50" y="90" text-anchor="middle" fill="#94a3b8" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12" font-weight="700">LOGO</text>
+        </g>
+
+        <!-- Titre -->
+        <g transform="translate(120,0)">
+          <text x="0" y="56" fill="#0b1220" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="52" font-weight="900" letter-spacing="0.2">TestPermis.fr</text>
+          <text x="0" y="92" fill="#364152" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="22" font-weight="600">Votre guide des permis</text>
+        </g>
+
+        <!-- Badge à droite -->
+        <g transform="translate(968,0)">
+          <g transform="translate(-180,12)">
+            <rect width="180" height="50" rx="25" fill="#2563eb"/>
+            <text x="90" y="33" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="20" font-weight="800">Permis A1</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- IMAGE PRINCIPALE -->
+      <g id="main-image" transform="translate(0,136)">
+        <rect x="0" y="0" width="968" height="260" rx="18" fill="#f8fafc" stroke="url(#frameStroke)" stroke-width="2"/>
+        <g opacity="0.9">
+          <path d="M60,210 L230,70 L340,180 L430,120 L520,210 Z" fill="#e5e7eb"/>
+          <circle cx="190" cy="95" r="24" fill="#cbd5e1"/>
+        </g>
+        <text x="484" y="120" text-anchor="middle" fill="#6b7280" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="22" font-weight="700">Image illustrative</text>
+        <text x="484" y="150" text-anchor="middle" fill="#a1a1aa" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="14">968 × 260 px</text>
+      </g>
+
+      <!-- CATÉGORIE -->
+      <g id="category" transform="translate(0,136)">
+        <g transform="translate(0,276)">
+          <rect x="0" y="-24" width="340" height="40" rx="12" fill="#eef2ff" stroke="#dbeafe" stroke-width="2"/>
+          <circle cx="18" cy="-4" r="5" fill="#3b82f6"/>
+          <text x="36" y="0" fill="#1f3fd1" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="900" letter-spacing="0.5">
+            MOTOCYCLETTES LÉGÈRES
+          </text>
+        </g>
+      </g>
+
+      <!-- QUESTION / TEXTE (PLUS LISIBLE) -->
+      <g id="question" transform="translate(0,136)">
+        <g transform="translate(0,344)">
+          <!-- Titre plus grand et très contrasté -->
+          <text x="484" y="0" text-anchor="middle" fill="#0b1220"
+                font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif"
+                font-size="40" font-weight="900" letter-spacing="0.2">
+            Saviez-vous que…
+          </text>
+          <!-- Paragraphes plus gros/gras -->
+          <text x="484" y="48" text-anchor="middle" fill="#111827"
+                font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif"
+                font-size="26" font-weight="700">
+            Le permis A1 permet de conduire des motos
+          </text>
+          <text x="484" y="88" text-anchor="middle" fill="#111827"
+                font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif"
+                font-size="26" font-weight="700">
+            jusqu’à 125 cm³ et 11 kW dès 16 ans ?
+          </text>
+          <text x="484" y="126" text-anchor="middle" fill="#1f2937"
+                font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif"
+                font-size="24" font-weight="700">
+            Formation théorique et pratique obligatoire.
+          </text>
+        </g>
+      </g>
+
+      <!-- Séparateur -->
+      <line x1="0" y1="636" x2="968" y2="636" stroke="#e5e7eb" stroke-width="2"/>
+
+      <!-- NAVIGATION (au-dessus du footer) -->
+      <g id="nav" transform="translate(0,868)">
+        <g transform="translate(36,0)">
+          <circle cx="0" cy="0" r="32" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+          <path d="M8,-10 L-8,0 L8,10" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(932,0)">
+          <circle cx="0" cy="0" r="32" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+          <path d="M-8,-10 L8,0 L-8,10" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="484" y="44" text-anchor="middle" fill="#94a3b8"
+              font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif"
+              font-size="14">Swipez pour voir plus</text>
+      </g>
+
+      <!-- FOOTER TRÈS BAS (icônes centrées au y=938/968 max) -->
+      <g id="footer" transform="translate(0,938)">
+        <!-- Légende discrète juste au-dessus -->
+        <text x="484" y="-18" text-anchor="middle" fill="#6b7280"
+              font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif"
+              font-size="14" font-weight="700">Suivez-nous</text>
+
+        <!-- Instagram (centre à 938) -->
+        <g transform="translate(404,0)">
+          <circle cx="0" cy="0" r="26" fill="#E4405F"/>
+          <rect x="-10" y="-10" width="20" height="20" rx="5" fill="#ffffff"/>
+          <circle cx="0" cy="0" r="6" fill="none" stroke="#E4405F" stroke-width="2"/>
+          <circle cx="5.5" cy="-5.5" r="2.2" fill="#E4405F"/>
+        </g>
+        <text x="434" y="6" fill="#64748b" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="14">@votrecompte</text>
+
+        <!-- X / Twitter -->
+        <g transform="translate(564,0)">
+          <circle cx="0" cy="0" r="26" fill="#111827"/>
+          <g stroke="#ffffff" stroke-width="3" stroke-linecap="round">
+            <path d="M-8,-9 L9,9"/>
+            <path d="M9,-9 L-8,9"/>
+          </g>
+        </g>
+        <text x="594" y="6" fill="#64748b" font-family="Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="14">@votrecompte</text>
+      </g>
+    </g>
+  </g>
+</svg>

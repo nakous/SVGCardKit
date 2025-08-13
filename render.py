@@ -1,4 +1,4 @@
-import json, textwrap, re, sys
+import json, textwrap, re, sys, os
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -78,95 +78,126 @@ def fit_text_to_box(text, max_font=64, min_font=20):
         return size, lines
 
 def create_png_directly(image_path, subtitle, question, font_size, lines, output_path, template_name="default"):
-    """Create PNG directly using PIL without SVG conversion"""
+    """Create high-quality PNG with modern Instagram-ready design"""
     
-    # Create the canvas
-    img = Image.new("RGB", (CANVAS_W, CANVAS_H), "#ffffff")  # Pure white background
+    # Create the canvas with solid background first
+    img = Image.new("RGB", (CANVAS_W, CANVAS_H), "#667eea")
     draw = ImageDraw.Draw(img)
     
-    # Load fonts
+    # Create simple gradient background effect
+    for y in range(CANVAS_H):
+        ratio = y / CANVAS_H
+        r = int(0x66 + (0x76 - 0x66) * ratio)
+        g = int(0x7e + (0x4b - 0x7e) * ratio)
+        b = int(0xea + (0xa2 - 0xea) * ratio)
+        color = (r, g, b)
+        draw.line([(0, y), (CANVAS_W, y)], fill=color, width=1)
+    
+    # Load fonts with better sizes
     try:
-        font_bold = ImageFont.truetype(FONT_BOLD_PATH, 24)
-        font_regular = ImageFont.truetype(FONT_REG_PATH, 18)
+        font_title = ImageFont.truetype(FONT_BOLD_PATH, 36)
+        font_regular = ImageFont.truetype(FONT_REG_PATH, 16)
         font_question = ImageFont.truetype(FONT_BOLD_PATH, font_size)
-        font_footer = ImageFont.truetype(FONT_REG_PATH, 14)
-    except:
-        print("⚠️  Font files not found, using default font")
-        font_bold = ImageFont.load_default()
+        font_subtitle = ImageFont.truetype(FONT_REG_PATH, 20)
+        font_badge = ImageFont.truetype(FONT_BOLD_PATH, 14)
+    except Exception as e:
+        print(f"⚠️  Font files not found: {e}")
+        font_title = ImageFont.load_default()
         font_regular = ImageFont.load_default()
         font_question = ImageFont.load_default()
-        font_footer = ImageFont.load_default()
+        font_subtitle = ImageFont.load_default()
+        font_badge = ImageFont.load_default()
     
-    # Load and draw logo from template assets
+    # Add simple decorative circles
+    overlay = Image.new('RGBA', (CANVAS_W, CANVAS_H), (0, 0, 0, 0))
+    overlay_draw = ImageDraw.Draw(overlay)
+    overlay_draw.ellipse([570, 20, 730, 180], fill=(255, 255, 255, 25))
+    overlay_draw.ellipse([40, 770, 160, 890], fill=(255, 255, 255, 20))
+    img.paste(overlay, (0, 0), overlay)
+    
+    # Header card - simple approach
+    draw.rounded_rectangle([20, 20, 748, 140], radius=20, fill="#ffffff")
+    
+    # Logo circle
+    draw.ellipse([35, 45, 105, 115], fill="#4facfe")
+    
+    # Load and draw logo
     try:
         logo_path = f"templates/{template_name}/assets/logo.png"
-        logo_img = Image.open(logo_path)
-        logo_img = logo_img.resize((80, 80), Image.Resampling.LANCZOS)
-        img.paste(logo_img, (30, 20), logo_img if logo_img.mode == 'RGBA' else None)
+        logo_img = Image.open(logo_path).convert('RGBA')
+        logo_img = logo_img.resize((50, 50), Image.Resampling.LANCZOS)
+        img.paste(logo_img, (45, 55), logo_img)
     except Exception as e:
-        print(f"⚠️  Could not load logo from {logo_path}: {e}")
-        # Draw a placeholder circle
-        draw.ellipse([30, 20, 110, 100], fill="#007bff", outline="#0056b3", width=2)
+        print(f"⚠️  Could not load logo: {e}")
+        draw.ellipse([45, 55, 95, 105], fill="#ffffff")
     
-    # Draw title and website
-    draw.text((130, 40), "PERMIS MOTO", font=font_bold, fill="#2c3e50")
-    draw.text((130, 65), "testpermis.com", font=font_regular, fill="#7f8c8d")
+    # Draw text - TESTING WITH VISIBLE COLORS
+    print("🔤 Drawing title text...")
+    # Test with bright red background to see text area
+    draw.rectangle([125, 60, 400, 100], fill="#ffff00")  # Yellow background for testing
+    draw.text((130, 65), "PERMIS MOTO", font=font_title, fill="#000000")
+    draw.text((130, 90), "testpermis.fr", font=font_regular, fill="#ff0000")  # Red text for visibility
     
-    # Draw badge
-    badge_x, badge_y = 620, 30
-    draw.rounded_rectangle([badge_x, badge_y, badge_x + 120, badge_y + 50], 
-                          radius=8, fill=None, outline="#3498db", width=3)
-    draw.text((badge_x + 60, badge_y + 25), "PERMIS A2", font=font_bold, fill="#3498db", anchor="mm")
+    # Badge
+    draw.rounded_rectangle([580, 40, 720, 80], radius=20, fill="#00ff00")  # Green for testing
+    draw.text((650, 60), "PERMIS A2", font=font_badge, fill="#000000", anchor="mm")
     
-    # Load and paste scenario image
+    # Main content card
+    draw.rounded_rectangle([20, 170, 748, 670], radius=24, fill="#ffffff")
+    
+    # Image container
+    draw.rounded_rectangle([40, 190, 728, 550], radius=16, fill="#f8fafc")
+    
+    # Load scenario image
     try:
-        scenario_img = Image.open(image_path)
-        # Resize to fit 712x444 while maintaining aspect ratio
-        scenario_img.thumbnail((712, 444), Image.Resampling.LANCZOS)
+        if os.path.exists(image_path):
+            scenario_img = Image.open(image_path).convert('RGB')
+        else:
+            global_path = f"assets/{os.path.basename(image_path)}"
+            scenario_img = Image.open(global_path).convert('RGB')
         
-        # Create rounded rectangle background
-        mask = Image.new('L', (712, 444), 0)
-        mask_draw = ImageDraw.Draw(mask)
-        mask_draw.rounded_rectangle([0, 0, 712, 444], radius=12, fill=255)
-        
-        # Create white background with rounded corners
-        bg = Image.new('RGB', (712, 444), '#ffffff')
-        
-        # Center and paste the image
+        scenario_img.thumbnail((688, 360), Image.Resampling.LANCZOS)
         img_w, img_h = scenario_img.size
-        paste_x = (712 - img_w) // 2
-        paste_y = (444 - img_h) // 2
-        bg.paste(scenario_img, (paste_x, paste_y))
-        
-        # Apply mask and paste to main image
-        bg.putalpha(mask)
-        img.paste(bg, (28, 156), bg)
+        paste_x = 40 + (688 - img_w) // 2
+        paste_y = 190 + (360 - img_h) // 2
+        img.paste(scenario_img, (paste_x, paste_y))
         
     except Exception as e:
-        print(f"⚠️  Could not load image {image_path}: {e}")
-        # Draw placeholder with rounded corners
-        draw.rounded_rectangle([28, 156, 740, 600], radius=12, fill="#e9ecef", outline="#dee2e6", width=2)
-        draw.text((384, 378), "Image not found", font=font_regular, fill="#6c757d", anchor="mm")
+        print(f"⚠️  Could not load image: {e}")
+        draw.rounded_rectangle([40, 190, 728, 550], radius=16, fill="#e9ecef")
+        draw.text((384, 370), "Image not found", font=font_regular, fill="#000000", anchor="mm")
     
-    # Draw subtitle
-    draw.text((384, 540), subtitle, font=font_regular, fill="#495057", anchor="mm")
+    # Subtitle
+    draw.rounded_rectangle([40, 570, 44, 600], radius=2, fill="#2563eb")
+    print("🔤 Drawing subtitle text...")
+    # Test with bright background
+    draw.rectangle([55, 585, 400, 605], fill="#ffff00")  # Yellow background
+    draw.text((60, 590), subtitle, font=font_subtitle, fill="#000000")
     
-    # Draw question box
-    draw.rectangle([24, 590, 744, 890], fill="white", outline="#dee2e6", width=2)
+    # Question text - MAKE SURE IT'S VISIBLE
+    print("🔤 Drawing question text...")
+    # Test with bright background for question area
+    draw.rectangle([35, 625, 730, 750], fill="#00ffff")  # Cyan background
+    y_offset = 630
+    for i, line in enumerate(lines):
+        print(f"   Line {i+1}: {line[:50]}...")
+        draw.text((40, y_offset), line, font=font_question, fill="#000000")
+        y_offset += int(font_size * 1.3)
     
-    # Draw question text with line wrapping
-    y_offset = 620
-    for line in lines:
-        draw.text((BOX_X, y_offset), line, font=font_question, fill="#212529")
-        y_offset += int(font_size * LINE_SPACING)
+    # Bottom section
+    draw.rounded_rectangle([20, 800, 748, 940], radius=20, fill="#ffffff")
     
-    # Draw footer
-    draw.rectangle([0, 920, 768, 960], fill="#6c757d")
-    draw.text((384, 940), "Préparation à l'examen du permis de conduire", 
-              font=font_footer, fill="white", anchor="mm")
+    # Button
+    draw.rounded_rectangle([284, 830, 484, 890], radius=30, fill="#dc2626")
+    draw.text((384, 860), "Voir réponses", font=font_badge, fill="#ffffff", anchor="mm")
     
-    # Save the image
-    img.save(output_path, "PNG", quality=95)
+    # Bottom text
+    draw.text((384, 920), "🏍️ Réussir son permis moto avec confiance", 
+              font=font_regular, fill="#ffffff", anchor="mm")
+    
+    print("💾 Saving PNG...")
+    img.save(output_path, "PNG", quality=100, optimize=True)
+    print(f"✅ PNG saved to {output_path}")
     return True
 
 def update_svg(svg_path, image_path, subtitle, question, fitted_font_size, fitted_lines):
